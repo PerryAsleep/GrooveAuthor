@@ -4010,8 +4010,6 @@ public sealed class Editor :
 							"Project Outfox is a fork of Stepmania which supports StepManiaX emulation. If this option" +
 							$" is checked then when {GetAppName()} saves SMX charts it will use the Outfox format.");
 
-						Preferences.Instance.AutosaveIntervalSeconds =
-							Math.Clamp(Preferences.Instance.AutosaveIntervalSeconds, 60, 3600);
 						ImGuiLayoutUtils.DrawRowDragIntWithEnabledCheckbox(false, "Autosave", Preferences.Instance,
 							nameof(Preferences.AutosaveIntervalSeconds), nameof(Preferences.AutosaveEnabled), false,
 							$"If enabled then {GetAppName()} will save the active song to its simfile after a set time period once it has unsaved changes. " +
@@ -5259,7 +5257,7 @@ public sealed class Editor :
 
 		// Do not accumulate autosave time while the file cannot be edited, while a save is
 		// in flight, or while an unsaved changes modal is awaiting the user's decision.
-		if (!CanEdit() || IsSaving() || ShowingUnsavedChangesModal)
+		if (!CanEdit() || IsSaving() || ShowingUnsavedChangesModal || ShowingSongFileChangedNotification)
 			return;
 
 		AutosaveElapsedSeconds += elapsedSeconds;
