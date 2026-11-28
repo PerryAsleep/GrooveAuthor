@@ -1539,7 +1539,6 @@ internal sealed class ImGuiLayoutUtils
 
 		bool enabled;
 
-  
 		var helpWidth = string.IsNullOrEmpty(help) ? 0.0f : GetHelpWidth() + ImGui.GetStyle().ItemSpacing.X;
 		var controlWidth = ImGui.GetContentRegionAvail().X - helpWidth - CheckBoxWidth - ImGui.GetStyle().ItemSpacing.X;
 

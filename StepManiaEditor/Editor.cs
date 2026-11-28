@@ -4012,8 +4012,8 @@ public sealed class Editor :
 
 						ImGuiLayoutUtils.DrawRowDragIntWithEnabledCheckbox(false, "Autosave", Preferences.Instance,
 							nameof(Preferences.AutosaveIntervalSeconds), nameof(Preferences.AutosaveEnabled), false,
-							$"If enabled then {GetAppName()} will save the active song to its simfile after a set time period once it has unsaved changes. " +
-							"Be aware that editing a file is impossible while saving, so frequent autosaving may be disruptive to your work.",
+							$"If enabled then {GetAppName()} will save the active song to its simfile if it has unsaved changes for the specified duration. " +
+							"Be aware that edits cannot be made while saving, so frequent autosaving may be disruptive to your work.",
 							1.0f, "%i seconds", 60, 3600);
 
 						ImGuiLayoutUtils.EndTable();
@@ -4816,8 +4816,16 @@ public sealed class Editor :
 		UIModals.OpenModalThreeButtons(
 			title,
 			message,
-			"Cancel", () => { ShowingUnsavedChangesModal = false; PostSaveFunction = null; },
-			"Don't Save", () => { ShowingUnsavedChangesModal = false; TryInvokePostSaveFunction(); },
+			"Cancel", () =>
+			{
+				ShowingUnsavedChangesModal = false;
+				PostSaveFunction = null;
+			},
+			"Don't Save", () =>
+			{
+				ShowingUnsavedChangesModal = false;
+				TryInvokePostSaveFunction();
+			},
 			"Save", () =>
 			{
 				ShowingUnsavedChangesModal = false;
